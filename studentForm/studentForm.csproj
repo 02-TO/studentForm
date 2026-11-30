@@ -8,10 +8,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationHighDpiMode>SystemAware </ApplicationHighDpiMode>
 	<ForceDesignerDpiUnaware> true </ForceDesignerDpiUnaware>
+	<UserSecretsId>a79faa70-6a84-4418-bce1-daa7beb11731</UserSecretsId>
 </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="7.0.0" />
+    <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
 
   <ItemGroup>
