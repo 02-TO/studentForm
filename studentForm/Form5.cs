@@ -56,6 +56,46 @@ namespace studentForm
 
         private void saveButton_Click(object sender, EventArgs e)
         {
+            if (dataGridView1.DataSource == null)
+            {
+                MessageBox.Show("No records to update.");
+                return;
+            }
+
+            try
+            {
+                using (MySqlConnection conn = new MySqlConnection(connectionString))
+                {
+                    conn.Open();
+
+                    MySqlDataAdapter adapter = new MySqlDataAdapter();
+
+                    MySqlCommandBuilder builder =
+                    new MySqlCommandBuilder(adapter);
+
+                    adapter.SelectCommand = new MySqlCommand(
+                    "SELECT * FROM `" + tableChoice.SelectedItem.ToString() + "`",
+                    conn);
+
+                    adapter.UpdateCommand = builder.GetUpdateCommand();
+
+                    DataTable dt = (DataTable)dataGridView1.DataSource;
+
+                    adapter.Update(dt);
+
+                    MessageBox.Show("Record updated successfully!",
+                    "Success",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Record was not updated.\n\n" + ex.Message,
+                "Update Failed",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+            }
         }
     }
 }

@@ -20,10 +20,10 @@ namespace studentForm
             
             ApplicationConfiguration.Initialize();
 
-            
-           
 
-            //Application.Run(new Form1());
+
+
+            Application.Run(new Form1());
             Application.Run(new Form4());
 
 
